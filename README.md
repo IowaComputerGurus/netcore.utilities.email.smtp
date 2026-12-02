@@ -27,32 +27,6 @@ The following additional NuGet packages are installed with this extension.
 ## Breaking Changes with 4.x
 In an effort to standardize our Email libraries a common `IEmailService` interface was introduced, at this time the existing `ISmtpService` was removed.
 
-## Running Without Secrets (Local Development, CI & AI Agents)
-
-This provider supports the shared `EmailDeliveryOptions` delivery modes from [ICG.NetCore.Utilities.Email](https://github.com/IowaComputerGurus/netcore.utilities.email#delivery-modes-secret-free-development-testing--ai-agents).
-
-* **Outside Production, simply leave `SmtpServiceOptions:Server` unset** – messages are automatically captured to `.email-outbox/` (JSON metadata, rendered HTML and the SMTP-native payload) instead of being sent, and a warning is logged.
-* Or choose a mode explicitly:
-
-```json
-{
-  "EmailDeliveryOptions": {
-    "Mode": "Capture"
-  }
-}
-```
-
-| Mode | Behavior |
-| --- | --- |
-| `Live` (default) | Sent via SMTP |
-| `Capture` | Written to the outbox only – no secrets needed |
-| `CaptureAndLive` | Written to the outbox and sent |
-| `Redirect` | Sent, but all recipients replaced with `EmailDeliveryOptions:RedirectTo` |
-
-Authentication is only performed when `SenderUsername` is set, so you can also point `Server`/`Port` at a local SMTP catcher such as [Mailpit](https://mailpit.axllent.org/) or [smtp4dev](https://github.com/rnwood/smtp4dev).
-
-**Production safety:** automatic capture never happens in Production, and any non-`Live` mode makes the application fail at startup in Production unless `EmailDeliveryOptions:AllowNonLiveModeInProduction` is `true`.
-
 ## Usage
 
 ### Installation
@@ -114,6 +88,32 @@ _service.SendEmail("recipient@me.com", "My Subject", "<p>Hello!</p>");
 ```
 
 Inline documentation exists for all API methods. We will continue to add more to this documentation in the future (PR's Welcome)
+
+## Running Without Secrets (Local Development, CI & AI Agents)
+
+This provider supports the shared `EmailDeliveryOptions` delivery modes from [ICG.NetCore.Utilities.Email](https://github.com/IowaComputerGurus/netcore.utilities.email#delivery-modes-secret-free-development-testing--ai-agents).
+
+* **Outside Production, simply leave `SmtpServiceOptions:Server` unset** – messages are automatically captured to `.email-outbox/` (JSON metadata, rendered HTML and the SMTP-native payload) instead of being sent, and a warning is logged.
+* Or choose a mode explicitly:
+
+```json
+{
+  "EmailDeliveryOptions": {
+    "Mode": "Capture"
+  }
+}
+```
+
+| Mode | Behavior |
+| --- | --- |
+| `Live` (default) | Sent via SMTP |
+| `Capture` | Written to the outbox only – no secrets needed |
+| `CaptureAndLive` | Written to the outbox and sent |
+| `Redirect` | Sent, but all recipients replaced with `EmailDeliveryOptions:RedirectTo` |
+
+Authentication is only performed when `SenderUsername` is set, so you can also point `Server`/`Port` at a local SMTP catcher such as [Mailpit](https://mailpit.axllent.org/) or [smtp4dev](https://github.com/rnwood/smtp4dev).
+
+**Production safety:** automatic capture never happens in Production, and any non-`Live` mode makes the application fail at startup in Production unless `EmailDeliveryOptions:AllowNonLiveModeInProduction` is `true`.
 
 ## Related Projects
 
