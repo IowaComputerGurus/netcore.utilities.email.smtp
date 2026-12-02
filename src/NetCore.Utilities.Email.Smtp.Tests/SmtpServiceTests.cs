@@ -305,6 +305,23 @@ namespace ICG.NetCore.Utilities.Email.Smtp.Tests
         }
 
         [Fact]
+        public async Task SendMessageAsync_WithTokens_ShouldReplaceTokens()
+        {
+            var to = "recipient@test.com";
+            var subject = "Subject";
+            var tokens = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string>("{Name}", "World") };
+            var mimeMessage = new MimeMessage();
+            _mimeMessageFactoryMock
+                .Setup(f => f.CreateFromMessage(_options.AdminEmail, _options.AdminName, to, null, subject, "Hello, World", ""))
+                .Returns(mimeMessage).Verifiable();
+
+            await _service.SendMessageAsync(to, subject, "Hello, {Name}", tokens);
+
+            _mimeMessageFactoryMock.Verify();
+            _mimeKitServiceMock.Verify(k => k.SendEmailAsync(mimeMessage));
+        }
+
+        [Fact]
         public async Task SendWithCustomFromEmailAsync_ShouldSend_WithTokens()
         {
             var from = "custom@test.com";
