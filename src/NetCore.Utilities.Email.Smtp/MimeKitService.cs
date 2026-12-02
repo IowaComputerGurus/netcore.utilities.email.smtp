@@ -51,8 +51,10 @@ namespace ICG.NetCore.Utilities.Email.Smtp
                 await client.ConnectAsync(_configuration.Value.Server, _configuration.Value.Port, MailKit.Security.SecureSocketOptions.StartTls);
             }
             client.AuthenticationMechanisms.Remove("XOAUTH2");
-            await client.AuthenticateAsync(_configuration.Value.SenderUsername, _configuration.Value.SenderPassword);
+            if (!string.IsNullOrWhiteSpace(_configuration.Value.SenderUsername))
+                await client.AuthenticateAsync(_configuration.Value.SenderUsername, _configuration.Value.SenderPassword);
             await client.SendAsync(toSend);
+            await client.DisconnectAsync(true);
         }
     }
 }

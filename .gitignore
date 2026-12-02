@@ -328,3 +328,6 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
+
+# ICG.NetCore.Utilities.Email captured emails
+.email-outbox/

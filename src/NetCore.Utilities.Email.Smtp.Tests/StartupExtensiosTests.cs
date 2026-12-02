@@ -54,7 +54,8 @@ namespace ICG.NetCore.Utilities.Email.Smtp.Tests
 
             //Assert
             Assert.NotNull(result);
-            Assert.IsType<MimeKitService>(result);
+            Assert.IsType<DeliveryModeMimeKitService>(result);
+            Assert.NotNull(services.GetService<MimeKitService>());
         }
 
         [Fact]
