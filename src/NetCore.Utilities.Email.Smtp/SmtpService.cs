@@ -56,7 +56,7 @@ namespace ICG.NetCore.Utilities.Email.Smtp
         /// <inheritdoc />
         public async Task<bool> SendMessageAsync(string toAddress, string subject, string bodyHtml, List<KeyValuePair<string, string>> tokens)
         {
-            return await SendMessageAsync(toAddress, null, subject, bodyHtml, null, "");
+            return await SendMessageAsync(toAddress, null, subject, bodyHtml, tokens, "");
         }
 
         /// <inheritdoc />
